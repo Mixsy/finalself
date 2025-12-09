@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>A‑Frame links en nueva pestaña</title>
+
+  <!-- A‑Frame -->
+  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+
+  <!-- Componente redirect: abre URL en nueva pestaña -->
+  <script>
+    AFRAME.registerComponent('redirect', {
+      schema: { href: { type: 'string' } },
+      init() {
+        this.el.addEventListener('click', () => {
+          window.open(this.data.href, '_blank');
+        });
+      }
+    });
+  </script>
+</head>
+
+<body>
+  <a-scene>
+
+
+    <!-- Activos -->
+    <a-assets>
+      <img id="imgLink1" src="assets/popart.png">
+      <img id="imgLink2" src="assets/popart2.png">
+      <img id="imgLink3" src="assets/realself.jpg">
+      <img id="imgLink4" src="assets/popart3.png">
+      <img id="groundTexture" src="assets/piso2.png">
+       <img id="skyTexture" src="assets/wall.png">
+      <a-gltf-model id="self" src="assets/self1.glb"></a-gltf-model>
+    </a-assets>
+
+    <!-- Imagen 1 -->
+    <a-image
+      class="clickable"
+      src="#imgLink1"
+      position="-3 4 -5"
+      width="1"
+      height="1.15"
+      redirect="href: https://www.canva.com/templates">
+    </a-image>
+
+    <!-- Imagen 2 -->
+    <a-image
+      class="clickable"
+      src="#imgLink2"
+      position="-1 4 -5"
+      width="1"
+      height="1.15"
+      redirect="href:  https://www.canva.com/templates">
+  </a-image>
+
+      <!-- Imagen 3 -->
+    <a-image
+      class="clickable"
+      src="#imgLink3"
+      position="1 4 -5"
+      width="1"
+      height="1.15"
+      redirect="href:  https://www.canva.com/templates">
+    </a-image>
+
+    <!-- Imagen 4 -->
+    <a-image
+      class="clickable"
+      src="#imgLink4"
+      position="3 4 -5"
+      width="1"
+      height="1.15"
+      redirect="href:  https://www.canva.com/templates">
+    </a-image>
+
+  
+    
+   
+    <a-gltf-model src="#self" position="2 0 -8" scale="20 20 20"></a-gltf-model>
+
+     
+     <a-light type="point" color="pink"></a-light>
+
+
+
+    <!-- Entorno -->
+    <a-plane src="#groundTexture" rotation="-90 0 0" width="30" height="30" repeat="5 5"></a-plane>
+   
+      <a-sky src="#skyTexture"></a-sky>
+
+    <!-- Cámara + cursor/raycaster -->
+    <a-camera>
+      <a-entity cursor="fuse: false; rayOrigin: mouse;"
+                raycaster="objects: .clickable"
+                position="0 0 -1">
+      </a-entity>
+    </a-camera>
+  </a-scene=>
+</body>
+</html>
